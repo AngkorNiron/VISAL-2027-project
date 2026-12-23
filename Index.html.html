@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101114">
+<title>2027 — The Year of Sal</title>
+<style>
+:root{--bg:#101114;--panel:#181a1f;--panel2:#202229;--line:#30333c;--text:#f4f4f5;--muted:#9b9da7;--accent:#c6f36a;--accent2:#9ecb42;--red:#ff7777}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}
+button,input,select{font:inherit}button{cursor:pointer}.app{display:grid;grid-template-columns:250px 1fr;min-height:100vh}
+.sidebar{background:#141519;border-right:1px solid var(--line);padding:28px 18px;position:sticky;top:0;height:100vh}
+.brand{font-size:17px;font-weight:800;letter-spacing:.04em;margin:0 0 5px}.brand span{color:var(--accent)}.subbrand{color:var(--muted);font-size:11px;letter-spacing:.16em;text-transform:uppercase;margin-bottom:34px}
+.nav-label{font-size:10px;color:#777b86;letter-spacing:.17em;text-transform:uppercase;margin:25px 10px 9px}
+.nav button{display:flex;align-items:center;gap:12px;width:100%;border:0;background:transparent;color:#b9bbc4;padding:12px;border-radius:10px;text-align:left;margin:3px 0}
+.nav button.active,.nav button:hover{background:#272a30;color:var(--accent)}.nav .ico{width:20px;text-align:center}
+.sidebar-note{position:absolute;bottom:22px;left:18px;right:18px;border:1px solid var(--line);border-radius:12px;padding:14px;color:var(--muted);font-size:12px}.sidebar-note strong{display:block;color:var(--text);margin-bottom:5px}
+main{padding:34px clamp(18px,4vw,58px);max-width:1500px;width:100%;margin:auto}
+.topline{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:28px}.eyebrow{color:var(--accent);font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase}
+h1{font-size:clamp(30px,4vw,48px);line-height:1.05;letter-spacing:-.045em;margin:8px 0}.lead{color:var(--muted);margin:0}.date{color:var(--muted);font-size:12px;border:1px solid var(--line);padding:8px 12px;border-radius:30px}.top-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end}.admin-status{font-size:11px;color:var(--muted)}.locked-note{font-size:11px;color:var(--muted);margin-top:8px}
+.hero{background:linear-gradient(120deg,#222720,#1b1d20 58%,#292b25);border:1px solid #3a4131;border-radius:20px;padding:clamp(22px,4vw,42px);position:relative;overflow:hidden;margin-bottom:22px}
+.hero:after{content:"2027";position:absolute;right:18px;bottom:-40px;font-size:clamp(100px,18vw,220px);font-weight:900;color:#ffffff08;letter-spacing:-.1em;pointer-events:none}
+.hero h2{font-size:clamp(24px,3vw,36px);max-width:650px;line-height:1.15;margin:8px 0 15px;letter-spacing:-.04em}.hero p{color:#c5c8bd;max-width:660px;margin:0}.quote{border-left:3px solid var(--accent);padding:9px 0 9px 15px;margin-top:23px;color:#e9eddf;font-weight:600;max-width:620px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:18px 0 24px}.stat,.card{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:18px}.stat small{color:var(--muted);display:block;font-size:11px;text-transform:uppercase;letter-spacing:.1em}.stat strong{font-size:27px;display:block;margin:7px 0 2px;letter-spacing:-.04em}.stat em{font-style:normal;color:var(--muted);font-size:11px}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:28px 0 13px}.section-head h2{font-size:19px;margin:0}.section-head p{color:var(--muted);font-size:12px;margin:3px 0 0}
+.projects{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}.project{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:17px;transition:.2s}.project:hover{border-color:#697b48;transform:translateY(-2px)}.project-top{display:flex;justify-content:space-between;align-items:center}.project-icon{font-size:22px}.tag{font-size:10px;color:var(--accent);background:#c6f36a12;border:1px solid #c6f36a30;padding:4px 8px;border-radius:20px}.project h3{margin:12px 0 4px;font-size:16px}.project p{color:var(--muted);font-size:12px;min-height:36px;margin:0 0 14px}.bar{height:6px;background:#30333b;border-radius:10px;overflow:hidden}.bar span{display:block;height:100%;width:0;background:var(--accent);border-radius:10px;transition:width .25s}.project-foot{display:flex;justify-content:space-between;color:var(--muted);font-size:11px;margin-top:8px}
+.two-col{display:grid;grid-template-columns:1.2fr .8fr;gap:14px}.task-list{display:grid;gap:9px}.task{display:flex;align-items:flex-start;gap:11px;background:var(--panel2);border:1px solid #30333a;padding:11px;border-radius:10px}.task input{accent-color:var(--accent);width:16px;height:16px;margin-top:3px}.task.done .task-name{text-decoration:line-through;color:#777b84}.task-name{flex:1;font-size:13px}.task small{color:var(--muted);font-size:10px;display:block}
+.btn{background:var(--accent);color:#171a11;border:0;padding:10px 14px;border-radius:9px;font-weight:750;font-size:12px}.btn:hover{background:#d7ff83}.btn.ghost{background:transparent;color:var(--text);border:1px solid var(--line)}.btn.ghost:hover{border-color:var(--accent);color:var(--accent)}
+.actions{display:flex;gap:8px;flex-wrap:wrap}.input-row{display:flex;gap:8px;margin-top:13px}.input-row input,.field input,.field select{background:#111216;border:1px solid var(--line);border-radius:9px;color:var(--text);padding:10px;width:100%;min-width:0}.input-row input:focus,.field input:focus,.field select:focus{outline:1px solid var(--accent)}
+.page{display:none}.page.active{display:block}.muted{color:var(--muted)}.process-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.process-card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px}.process-card h3{margin:0 0 5px}.process-card p{margin:0 0 14px;color:var(--muted);font-size:12px}.process-step{display:flex;gap:10px;padding:9px 0;border-top:1px solid #2a2c33;font-size:13px}.process-step input{accent-color:var(--accent);margin-top:3px}.process-step.done span{text-decoration:line-through;color:#777b84}
+.fields{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.field label{font-size:11px;color:var(--muted);display:block;margin-bottom:5px}.money-total{font-size:34px;font-weight:800;letter-spacing:-.04em;margin:6px 0 15px}.table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:12px}th,td{text-align:left;padding:11px 8px;border-bottom:1px solid var(--line);white-space:nowrap}th{color:var(--muted);font-weight:600}.positive{color:var(--accent)}.negative{color:var(--red)}
+.goal{margin:15px 0}.goal-line{display:flex;justify-content:space-between;font-size:12px;margin-bottom:7px}.goal-line strong{color:var(--accent)}
+.empty{color:var(--muted);font-size:12px;padding:16px;text-align:center}
+footer{border-top:1px solid var(--line);margin-top:38px;padding:18px 0;color:var(--muted);font-size:11px;display:flex;justify-content:space-between;gap:10px}
+@media(max-width:950px){.app{grid-template-columns:1fr}.sidebar{height:auto;position:relative;padding:16px;border-right:0;border-bottom:1px solid var(--line)}.subbrand{margin-bottom:12px}.nav{display:flex;overflow:auto;gap:5px}.nav-label,.sidebar-note{display:none}.nav button{white-space:nowrap;width:auto;padding:9px 11px}.grid{grid-template-columns:repeat(2,1fr)}.projects{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:620px){main{padding:22px 15px}.projects,.process-grid,.two-col{grid-template-columns:1fr}.fields{grid-template-columns:1fr}.topline{align-items:flex-start}.date{font-size:10px}.hero:after{right:0}.grid{gap:9px}.stat{padding:13px}.stat strong{font-size:22px}}
+:root{--bg:#f4f2eb;--panel:#fffefa;--panel2:#f6f7f1;--line:#e4e5dc;--text:#18261e;--muted:#737b72;--accent:#b9e76a;--accent2:#628b3f;--red:#c75b55;color-scheme:light}
+body{background:radial-gradient(ellipse at 88% 5%,#e5eadb 0,transparent 30%),var(--bg);color:var(--text)}
+.app{grid-template-columns:264px minmax(0,1fr)}
+.sidebar{z-index:2;background:linear-gradient(165deg,#17372a,#10271e 72%);border-right:1px solid #264333;padding:30px 19px;box-shadow:8px 0 30px #1e33200a}
+.brand{font-size:19px;letter-spacing:.055em;color:#f7f8ef}.brand span{color:var(--accent)}.subbrand{color:#9fb5a3;letter-spacing:.14em}
+.nav-label{color:#80998a;font-weight:700}.nav button{color:#c4d0c7;transition:background .18s ease,color .18s ease,transform .18s ease}.nav button:hover{background:#ffffff10;color:#fff;transform:translateX(2px)}.nav button.active{background:var(--accent);color:#193020;font-weight:750;box-shadow:0 5px 16px #07170f35}.nav .ico{font-size:16px}
+.sidebar-note{background:#ffffff0a;border-color:#ffffff1c;color:#a9b9ad;line-height:1.65}.sidebar-note strong{color:#f5f7ef}
+main{padding:36px clamp(20px,4.4vw,66px);max-width:1540px}
+.topline{align-items:center;border-bottom:1px solid #dfe1d7;padding-bottom:24px;margin-bottom:25px}.eyebrow{color:#5c8037;font-size:10px;font-weight:800;letter-spacing:.19em}
+h1{font-size:clamp(32px,4vw,49px);letter-spacing:-.055em}.lead{color:#6c756d}.top-actions{gap:10px}.admin-status{background:#fffefa;border:1px solid var(--line);border-radius:30px;padding:8px 11px;color:#667064}.date{background:#fffefa;border-color:var(--line);color:#626c62}.btn{background:#19372a;color:#f8faef;padding:10px 15px;box-shadow:0 3px 8px #17291c10;transition:transform .18s ease,background .18s ease,box-shadow .18s ease}.btn:hover{background:#2a5138;transform:translateY(-1px);box-shadow:0 6px 14px #17291c18}.btn.ghost{background:#fffefa;color:#26362a;border-color:#dfe2d8}.btn.ghost:hover{border-color:#8eaa6a;color:#31502a;background:#f5f8ed}
+.hero{background:linear-gradient(116deg,#d9f1a5 0%,#c8e982 62%,#b8dc69 100%);border:1px solid #b9d47f;border-radius:25px;padding:clamp(27px,4.2vw,48px);margin-bottom:24px;box-shadow:0 12px 30px #4f67200d}.hero:before{content:"";position:absolute;width:270px;height:270px;right:7%;top:-175px;border:1px solid #17331a20;border-radius:50%;box-shadow:0 0 0 28px #17331a08,0 0 0 57px #17331a06}.hero:after{right:20px;bottom:-52px;font-size:clamp(115px,19vw,230px);color:transparent;-webkit-text-stroke:1px #203b2520;letter-spacing:-.12em}.hero .eyebrow{color:#42622b}.hero h2{color:#17271b;font-size:clamp(27px,3.4vw,42px);max-width:660px}.hero p{color:#354a32;line-height:1.7;max-width:610px}.quote{position:relative;background:#ffffff45;border:1px solid #ffffff75;border-left:3px solid #547c36;border-radius:0 12px 12px 0;color:#263a28;padding:12px 15px;margin-top:22px;font-weight:650}
+.grid{gap:14px;margin:18px 0 26px}.stat,.card,.project,.process-card{background:var(--panel);border-color:var(--line);box-shadow:0 5px 18px #25331a08}.stat{position:relative;overflow:hidden;padding:19px 19px 18px;border-radius:16px}.stat:before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:#b9e76a}.stat small{color:#778075;font-weight:750;letter-spacing:.12em}.stat strong{font-size:30px;color:#203a2a}.stat em{color:#7a8177}.section-head{margin:31px 0 14px}.section-head h2{font-size:20px;letter-spacing:-.025em}.section-head p{color:#7a8178}.projects{gap:15px}.project{padding:19px;border-radius:17px;transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease}.project:hover{border-color:#b9d47f;transform:translateY(-3px);box-shadow:0 12px 24px #25331a10}.project-icon{display:grid;place-items:center;width:42px;height:42px;border-radius:13px;background:#eff5e5;font-size:21px}.tag{background:#f0f6e7;border-color:#d9e9c3;color:#587b37;font-weight:700}.project h3{margin-top:15px;font-size:17px;letter-spacing:-.02em}.project p{line-height:1.65;color:#747d73}.bar{background:#edf0e8;height:7px}.bar span{background:linear-gradient(90deg,#9dcc4e,#bfdc74)}.project-foot{color:#7b8379}.project-foot strong{color:#486d35}
+.card{border-radius:17px;padding:19px}.task{background:var(--panel2);border-color:#e7e9e1;border-radius:12px;padding:12px}.task input,.process-step input{accent-color:#648a3e}.task-name{color:#27362a}.task small{color:#858c82}.process-grid{gap:15px}.process-card{border-radius:16px;padding:19px}.process-card h3{letter-spacing:-.02em}.process-card p{color:#768075}.process-step{border-color:#eceee8}.process-step:hover{color:#3d5836}
+.input-row input,.field input,.field select{background:#fff;border-color:#dfe3d9;color:var(--text)}.input-row input::placeholder,.field input::placeholder{color:#a0a69b}.input-row input:focus,.field input:focus,.field select:focus{outline:2px solid #b9d47f;outline-offset:1px}.money-total{color:#213a2b}table{font-size:13px}th{color:#788176}td{border-color:#e9ebe4}.positive{color:#5a8136}.negative{color:#bd514d}.goal-line strong{color:#5f873a}.empty{color:#858c82}
+footer{border-color:#dfe2d8;color:#81877e}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #86ad50;outline-offset:3px}
+@media(max-width:950px){.sidebar{box-shadow:0 5px 20px #1e33200a}.nav{scrollbar-width:thin}.nav button:hover{transform:none}.topline{padding-bottom:19px}}
+@media(max-width:620px){main{padding:22px 15px}.topline{gap:14px}.top-actions{justify-content:flex-start}.hero{border-radius:19px}.hero:before{right:-90px}.hero:after{font-size:130px;bottom:-29px}.stat strong{font-size:24px}.section-head{align-items:flex-start}.section-head .btn{white-space:nowrap}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar">
+  <div class="brand">SAL<span>.</span> 2027</div><div class="subbrand">The year of change</div>
+  <div class="nav-label">Workspace</div>
+  <nav class="nav">
+    <button class="active" data-page="dashboard"><span class="ico">◫</span>Dashboard</button>
+    <button data-page="projects"><span class="ico">◇</span>Projects</button>
+    <button data-page="process"><span class="ico">☷</span>Process</button>
+    <button data-page="money"><span class="ico">$</span>Money tracker</button>
+    <button data-page="goals"><span class="ico">◎</span>Goals</button>
+  </nav>
+  <div class="sidebar-note"><strong>Remember why you started.</strong>Build patiently. Work consistently. Take care of your family.</div>
+</aside>
+<main>
+  <div class="topline"><div><div class="eyebrow">Personal operating system</div><h1 id="pageTitle">The Year of Sal.</h1><p class="lead" id="pageDesc">A plan is only powerful when you work on it.</p></div><div class="top-actions"><span class="admin-status" id="adminStatus">View only</span><button class="btn ghost" id="adminButton" onclick="toggleAdmin()">Admin login</button><div class="date" id="today"></div></div></div>
+
+  <section class="page active" id="dashboard">
+    <div class="hero">
+      <div class="eyebrow">2027 • New chapter</div>
+      <h2>2027 — THE YEAR OF SAL</h2>
+      <p>Change my lifestyle. Change my living. Build my future. Start small, think big, and keep moving forward.</p>
+      <div class="quote">“Money can burn, but experiences couldn't. Never give up on trading. One day, I will succeed.”</div>
+    </div>
+    <div class="grid">
+      <div class="stat"><small>Tasks completed</small><strong id="doneCount">0</strong><em id="taskCaption">out of 0 tasks</em></div>
+      <div class="stat"><small>Overall progress</small><strong id="overall">0%</strong><em>Across your action list</em></div>
+      <div class="stat"><small>Total income</small><strong id="incomeStat">$0</strong><em>Recorded in this tracker</em></div>
+      <div class="stat"><small>Current savings</small><strong id="savingStat">$0</strong><em>Update in Money Tracker</em></div>
+    </div>
+    <div class="section-head"><div><h2>My businesses & projects</h2><p>Build each one step by step.</p></div><button class="btn ghost" onclick="showPage('projects')">View projects →</button></div>
+    <div class="projects" id="dashProjects"></div>
+    <div class="two-col">
+      <div class="card"><div class="section-head" style="margin-top:0"><div><h2>Next actions</h2><p>Your first moves for 2027.</p></div><button class="btn ghost" onclick="showPage('process')">All tasks</button></div><div class="task-list" id="nextTasks"></div></div>
+      <div class="card"><div class="section-head" style="margin-top:0"><div><h2>My mindset</h2><p>Rules to live by.</p></div></div><div class="task-list">
+        <div class="task"><span>✦</span><div class="task-name">Discipline over motivation<small>Show up even when it is difficult.</small></div></div>
+        <div class="task"><span>✦</span><div class="task-name">Save before spending<small>Protect the money you work hard for.</small></div></div>
+        <div class="task"><span>✦</span><div class="task-name">Learn from every mistake<small>Experience is part of the journey.</small></div></div>
+        <div class="task"><span>✦</span><div class="task-name">Family comes first<small>Build a better life, not just a bigger number.</small></div></div>
+      </div></div>
+    </div>
+  </section>
+
+  <section class="page" id="projects">
+    <div class="section-head"><div><h2>My projects</h2><p>Choose a project and work through its process.</p></div></div>
+    <div class="projects" id="allProjects"></div>
+  </section>
+
+  <section class="page" id="process">
+    <div class="section-head"><div><h2>Process tracker</h2><p>Check off each step as you complete it. Your progress is saved in this browser.</p></div></div>
+    <div class="process-grid" id="processGrid"></div>
+    <div class="card" style="margin-top:16px"><h3 style="margin-top:0">Add a personal task</h3><div class="input-row"><input id="newTask" placeholder="What do you need to do?"><button class="btn" onclick="addTask()">Add task</button></div><div class="task-list" id="customTasks" style="margin-top:12px"></div><p class="locked-note">Editing is available in Admin Mode.</p></div>
+  </section>
+
+  <section class="page" id="money">
+    <div class="section-head"><div><h2>Money tracker</h2><p>Record actual money in and out. Keep revenue separate from profit.</p></div></div>
+    <div class="grid">
+      <div class="stat"><small>Total income</small><strong id="totalIncome">$0</strong></div>
+      <div class="stat"><small>Total expenses</small><strong id="totalExpense">$0</strong></div>
+      <div class="stat"><small>Net balance</small><strong id="netBalance">$0</strong></div>
+      <div class="stat"><small>Saved so far</small><strong id="savedAmount">$0</strong></div>
+    </div>
+    <div class="card">
+      <h3 style="margin-top:0">Add a transaction</h3>
+      <div class="fields">
+        <div class="field"><label>Type</label><select id="txType"><option value="income">Income</option><option value="expense">Expense</option><option value="saving">Move to savings</option></select></div>
+        <div class="field"><label>Amount (USD)</label><input id="txAmount" type="number" min="0.01" step="0.01" placeholder="e.g. 50"></div>
+        <div class="field"><label>Source / note</label><input id="txNote" placeholder="e.g. Clothing sale"></div>
+      </div>
+      <div style="margin-top:12px"><button class="btn" onclick="addTransaction()">Save transaction</button></div>
+    </div>
+    <div class="card" style="margin-top:15px"><div class="section-head" style="margin-top:0"><div><h2>Transaction history</h2><p>Your recorded activity.</p></div></div><div class="table-wrap"><table><thead><tr><th>Type</th><th>Note</th><th>Amount</th><th></th></tr></thead><tbody id="txRows"></tbody></table></div></div>
+    <p class="muted" style="font-size:11px">Tip: A transfer into savings is not new income. This tracker records it separately so you can monitor cash flow.</p>
+  </section>
+
+  <section class="page" id="goals">
+    <div class="section-head"><div><h2>My financial milestones</h2><p>Big goals become manageable when you track the next step.</p></div></div>
+    <div class="card">
+      <div class="field" style="max-width:280px"><label>Current savings (USD)</label><input id="currentSavings" type="number" min="0" step="0.01" placeholder="0" oninput="saveSavings()"></div>
+      <div class="goal"><div class="goal-line"><span>First milestone • Move-out fund</span><strong id="p1">0%</strong></div><div class="bar"><span id="b1"></span></div><small class="muted">$1,000 target</small></div>
+      <div class="goal"><div class="goal-line"><span>Second milestone • Savings goal</span><strong id="p2">0%</strong></div><div class="bar"><span id="b2"></span></div><small class="muted">$10,000 target</small></div>
+      <div class="goal"><div class="goal-line"><span>Big dream • Wealth target</span><strong id="p3">0%</strong></div><div class="bar"><span id="b3"></span></div><small class="muted">$50,000–$100,000 ambition (not guaranteed income)</small></div>
+    </div>
+    <div class="card" style="margin-top:15px"><h3 style="margin-top:0">My 2027 priorities</h3><div class="task-list" id="goalTasks"></div></div>
+  </section>
+  <footer><span>2027 — THE YEAR OF SAL</span><span>Your plan. Your discipline. Your future.</span></footer>
+</main>
+</div>
+<script>
+const projects=[
+ {id:'brand',icon:'👕',name:'ANBradZY',tag:'Clothing brand',desc:'Build a clothing brand, starting with online reselling.',steps:['Research clothing suppliers in China','Compare quality, prices and shipping','Choose first small clothing collection','Order first stock','Inspect, wash and prepare each item','Take product photos and videos','Create social media product ads','Launch first sales','Track customer feedback and profit','Reinvest profit into new stock','Plan a physical clothing shop']},
+ {id:'coffee',icon:'☕',name:'Coffee Shop',tag:'Future business',desc:'Learn the industry, save capital and open a takeaway shop.',steps:['Find a coffee shop job or training opportunity','Learn espresso and drink preparation','Learn customer service and daily operations','Research locations and rent','Compare commercial equipment prices','Build a realistic startup budget','Save the shop investment and emergency buffer','Choose location and negotiate rental terms','Set up equipment, menu and branding','Soft launch and collect feedback','Track daily sales, costs and profit','Hire and train staff when affordable']},
+ {id:'angkor',icon:'🏢',name:'AngkorNiron',tag:'Online company',desc:'Grow the online store into a trusted and recognized company.',steps:['Review current store and product range','Improve website and customer experience','Create consistent brand identity','Plan weekly promotions and content','Improve customer service and delivery process','Track sales and customer feedback','Build repeat customers','Document business processes','Hire support when revenue allows','Expand products and operations']},
+ {id:'ads',icon:'🎬',name:'AI Ads for Khmer Brands',tag:'Creative service',desc:'Build a portfolio of AI-powered advertisements for Cambodian brands.',steps:['Learn AI video and editing workflow','Choose a Cambodian brand to feature','Research its product and audience','Write an ad concept and script','Generate and edit the advertisement','Check brand accuracy and quality','Publish as a clearly labeled concept/spec ad','Tag the brand respectfully','Build a portfolio of completed ads','Pitch paid collaborations and sponsorships']},
+ {id:'movies',icon:'🎥',name:'AI Movie Content',tag:'Content creation',desc:'Create and publish AI movie content consistently.',steps:['Choose a content niche and style','Develop repeatable story ideas','Create scripts and storyboards','Generate scenes and edit videos','Publish consistently','Review views, retention and engagement','Improve based on analytics','Explore eligible monetization opportunities']},
+ {id:'trading',icon:'📈',name:'Trading',tag:'Long-term skill',desc:'Build skill, patience and risk discipline before scaling.',steps:['Study market structure and trading concepts','Write a clear trading plan','Set strict risk limits','Backtest and record setups','Practice on demo or very small risk','Keep a trading journal','Review weekly performance and mistakes','Demonstrate consistency over time','Research funded account rules and fees','Only purchase an account with affordable risk capital','Follow rules and withdraw responsibly']}
+];
+const starterTasks=[
+ {text:'Find a stable job',group:'Foundation'},{text:'Set a weekly study and work schedule',group:'Foundation'},{text:'Start creating AI movie content',group:'AI Movies'},{text:'Make the first AI advertisement concept for a Khmer brand',group:'AI Ads'},{text:'Research clothing suppliers and shipping costs',group:'ANBradZY'},{text:'Create ANBradZY social pages and brand presentation',group:'ANBradZY'},{text:'Start saving consistently',group:'Finance'},{text:'Research affordable rented flats and total move-in costs',group:'Living'}
+];
+const defaultState={checked:{},custom:[],transactions:[],savings:0};
+let state=load();
+let isAdmin=sessionStorage.getItem('sal2027_admin')==='yes';
+const ADMIN_PASSWORD='VisalNotSovanna';
+function requireAdmin(){if(!isAdmin){alert('Admin Mode is locked. Log in to edit your diary.');return false}return true}
+function toggleAdmin(){if(isAdmin){isAdmin=false;sessionStorage.removeItem('sal2027_admin');render();return}const entered=prompt('Enter your admin password:');if(entered===null)return;if(entered===ADMIN_PASSWORD){isAdmin=true;sessionStorage.setItem('sal2027_admin','yes');alert('Admin Mode unlocked!');render()}else{alert('Incorrect password.')}}
+function updateAdminUI(){document.getElementById('adminStatus').textContent=isAdmin?'Admin mode ON':'View only';document.getElementById('adminButton').textContent=isAdmin?'Lock admin':'Admin login';}
+function load(){try{return {...defaultState,...JSON.parse(localStorage.getItem('sal2027')||'{}')}}catch(e){return {...defaultState}}}
+function persist(){localStorage.setItem('sal2027',JSON.stringify(state));render()}
+function money(n){return '$'+Number(n||0).toLocaleString('en-US',{maximumFractionDigits:2})}
+function key(p,i){return p+'_'+i}
+function isDone(k){return !!state.checked[k]}
+function toggle(k,v){if(!requireAdmin()){render();return}state.checked[k]=v;persist()}
+function projectProgress(p){let n=p.steps.filter((_,i)=>isDone(key(p.id,i))).length;return Math.round(n/p.steps.length*100)}
+function projectCard(p){let pc=projectProgress(p);return `<article class="project"><div class="project-top"><span class="project-icon">${p.icon}</span><span class="tag">${p.tag}</span></div><h3>${p.name}</h3><p>${p.desc}</p><div class="bar"><span style="width:${pc}%"></span></div><div class="project-foot"><span>${p.steps.filter((_,i)=>isDone(key(p.id,i))).length}/${p.steps.length} steps</span><strong>${pc}%</strong></div></article>`}
+function renderProjects(){document.getElementById('dashProjects').innerHTML=projects.slice(0,3).map(projectCard).join('');document.getElementById('allProjects').innerHTML=projects.map(projectCard).join('')}
+function renderProcess(){document.getElementById('processGrid').innerHTML=projects.map(p=>`<div class="process-card"><h3>${p.icon} ${p.name}</h3><p>${projectProgress(p)}% complete • ${p.steps.length} steps</p>${p.steps.map((s,i)=>`<label class="process-step ${isDone(key(p.id,i))?'done':''}"><input type="checkbox" ${isDone(key(p.id,i))?'checked':''} onchange="toggle('${key(p.id,i)}',this.checked)"><span>${s}</span></label>`).join('')}</div>`).join('');document.getElementById('customTasks').innerHTML=state.custom.length?state.custom.map((t,i)=>`<label class="task ${t.done?'done':''}"><input type="checkbox" ${t.done?'checked':''} onchange="setCustomDone(${i},this.checked)"><span class="task-name">${escapeHtml(t.text)}</span><button class="btn ghost" style="padding:3px 8px" onclick="removeTask(${i})">×</button></label>`).join(''):'<div class="empty">Your personal tasks will appear here.</div>'}
+function renderNext(){let all=starterTasks.map((t,i)=>({...t,k:'starter_'+i}));let open=all.filter(t=>!isDone(t.k)).slice(0,5);document.getElementById('nextTasks').innerHTML=open.map(t=>`<label class="task"><input type="checkbox" onchange="toggle('${t.k}',this.checked)"><span class="task-name">${t.text}<small>${t.group}</small></span></label>`).join('')||'<div class="empty">All starter actions completed. Keep going!</div>';document.getElementById('goalTasks').innerHTML=starterTasks.map((t,i)=>`<label class="task ${isDone('starter_'+i)?'done':''}"><input type="checkbox" ${isDone('starter_'+i)?'checked':''} onchange="toggle('starter_${i}',this.checked)"><span class="task-name">${t.text}<small>${t.group}</small></span></label>`).join('')}
+function totals(){let inc=state.transactions.filter(t=>t.type==='income').reduce((a,t)=>a+t.amount,0),exp=state.transactions.filter(t=>t.type==='expense').reduce((a,t)=>a+t.amount,0);return {inc,exp,net:inc-exp}}
+function renderMoney(){let t=totals();document.getElementById('totalIncome').textContent=money(t.inc);document.getElementById('totalExpense').textContent=money(t.exp);document.getElementById('netBalance').textContent=money(t.net);document.getElementById('savedAmount').textContent=money(state.savings);document.getElementById('incomeStat').textContent=money(t.inc);document.getElementById('savingStat').textContent=money(state.savings);document.getElementById('txRows').innerHTML=state.transactions.length?state.transactions.slice().reverse().map((x,rev)=>{let i=state.transactions.length-1-rev;return `<tr><td>${x.type}</td><td>${escapeHtml(x.note)}</td><td class="${x.type==='expense'?'negative':'positive'}">${x.type==='expense'?'-':'+'}${money(x.amount)}</td><td><button class="btn ghost" style="padding:4px 8px" onclick="deleteTx(${i})">Delete</button></td></tr>`}).join(''):'<tr><td colspan="4" class="empty">No transactions yet.</td></tr>'}
+function renderGoals(){let s=Number(state.savings)||0;document.getElementById('currentSavings').value=s||'';[[1000,'p1','b1'],[10000,'p2','b2'],[50000,'p3','b3']].forEach(([target,p,b])=>{let pct=Math.min(100,Math.round(s/target*100));document.getElementById(p).textContent=pct+'%';document.getElementById(b).style.width=pct+'%'})}
+function render(){updateAdminUI();renderProjects();renderProcess();renderNext();renderMoney();renderGoals();let count=starterTasks.length+projects.reduce((a,p)=>a+p.steps.length,0)+state.custom.length,done=Object.values(state.checked).filter(Boolean).length+state.custom.filter(t=>t.done).length;document.getElementById('doneCount').textContent=done;document.getElementById('taskCaption').textContent='out of '+count+' tasks';document.getElementById('overall').textContent=Math.round(done/count*100)+'%';}
+function addTask(){if(!requireAdmin())return;let el=document.getElementById('newTask'),v=el.value.trim();if(!v)return;state.custom.push({text:v,done:false});el.value='';persist()}
+function removeTask(i){if(!requireAdmin())return;state.custom.splice(i,1);persist()}
+function setCustomDone(i,v){if(!requireAdmin()){render();return}state.custom[i].done=v;persist()}
+function addTransaction(){if(!requireAdmin())return;let type=document.getElementById('txType').value,amount=Number(document.getElementById('txAmount').value),note=document.getElementById('txNote').value.trim();if(!amount||amount<=0||!note){alert('Please enter a valid amount and note.');return}if(type==='saving'){state.savings+=amount}else{state.transactions.push({type,amount,note,date:new Date().toISOString()})}document.getElementById('txAmount').value='';document.getElementById('txNote').value='';persist()}
+function deleteTx(i){if(!requireAdmin())return;state.transactions.splice(i,1);persist()}
+function saveSavings(){if(!requireAdmin())return;state.savings=Math.max(0,Number(document.getElementById('currentSavings').value)||0);localStorage.setItem('sal2027',JSON.stringify(state));renderGoals();document.getElementById('savingStat').textContent=money(state.savings)}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+const pageInfo={dashboard:['The Year of Sal.','A plan is only powerful when you work on it.'],projects:['My projects.','Build each business one step at a time.'],process:['Make progress visible.','Small steps, repeated consistently.'],money:['Know your numbers.','Track every dollar coming in and going out.'],goals:['Think big. Track the steps.','Your milestones are a direction, not a guarantee.']};
+function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));document.getElementById('pageTitle').textContent=pageInfo[id][0];document.getElementById('pageDesc').textContent=pageInfo[id][1]}
+document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
+document.getElementById('today').textContent=new Date().toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric',year:'numeric'});
+render();
+</script>
+</body>
+</html>
